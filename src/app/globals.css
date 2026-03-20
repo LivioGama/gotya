@@ -1,26 +1,42 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
+@theme {
+  --color-white: #ffffff;
+  --color-black: #1A1A18;
+  --color-brand-primary: #F8F688;
+  --color-muted: #a0a0a0;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #0a0a0a;
+  --foreground: #ffffff;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #1A1A18;
+  color: #ffffff;
+  font-family: var(--font-jetbrains-mono), monospace;
+}
+
+/* Typography Hierarchy */
+h1 {
+  @apply text-7xl font-bold tracking-tight;
+}
+
+h2 {
+  @apply text-4xl font-bold tracking-tight;
+}
+
+h3 {
+  @apply text-2xl font-bold;
+}
+
+p {
+  @apply text-base leading-relaxed;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
 }
